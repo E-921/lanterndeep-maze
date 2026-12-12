@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanterndeep — a maze of five flooded depths</title>
+<meta name="description" content="Lanterndeep: carry a lantern through five flooded clockwork mazes, gather the tide-keys, dodge the brass wardens, and reach the coral exit before the tide takes the corridors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect x=%277%27 y=%276%27 width=%2718%27 height=%2720%27 rx=%274%27 fill=%27%2316261e%27 stroke=%27%23d9a441%27 stroke-width=%273%27/%3E%3Ccircle cx=%2716%27 cy=%2717%27 r=%275%27 fill=%27%23ffe9a8%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lanterndeep</h1>
+        <p id="depth-name">Depth 1 · The Verdigris Cistern</p>
+      </div>
+    </div>
+    <div class="top-stats" role="status" aria-label="Run statistics">
+      <div class="stat"><span class="stat-label">Time</span><strong id="stat-time">00:00.0</strong></div>
+      <div class="stat"><span class="stat-label">Steps</span><strong id="stat-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">Tide-keys</span><strong id="stat-keys">0 / 3</strong></div>
+      <div class="stat"><span class="stat-label">Shards</span><strong id="stat-shards">0</strong></div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-help" type="button">How to play</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart depth</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="viewport-wrap" aria-label="Maze viewport">
+      <canvas id="game-canvas" width="880" height="592"></canvas>
+      <div id="banner" hidden></div>
+      <div id="overlay" hidden></div>
+    </section>
+
+    <aside id="sidebar" aria-label="Map and run details">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>Chart of the depth</h2>
+          <span id="map-percent">0% charted</span>
+        </div>
+        <canvas id="minimap" width="292" height="182"></canvas>
+        <div class="map-legend">
+          <span><i class="dot dot-you"></i>You</span>
+          <span><i class="dot dot-exit"></i>Exit gate</span>
+          <span><i class="dot dot-key"></i>Tide-key</span>
+          <span><i class="dot dot-warden"></i>Warden</span>
+        </div>
+        <p class="panel-note">The chart fills in as your lantern passes. Dark stone is still uncharted.</p>
+      </section>
+
+      <section class="panel" id="compass-panel">
+        <div class="panel-head"><h2>Exit compass</h2><span id="compass-distance">—</span></div>
+        <div class="compass-row">
+          <canvas id="compass" width="64" height="64"></canvas>
+          <div>
+            <strong id="compass-text">Find the tide-keys</strong>
+            <p id="objective-text">Gather every tide-key, then reach the coral exit gate.</p>
+          </div>
+        </div>
+        <div class="meter-label"><span>Rising tide</span><span id="tide-text">low</span></div>
+        <div class="meter" aria-hidden="true"><div id="tide-fill"></div></div>
+        <div class="meter-label"><span>Lantern dash</span><span id="dash-text">ready</span></div>
+        <div class="meter meter-dash" aria-hidden="true"><div id="dash-fill"></div></div>
+      </section>
+
+      <section class="panel" id="controls-panel">
+        <h2>Keeper's controls</h2>
+        <ul class="controls-list">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows — walk</li>
+          <li><kbd>Shift</kbd> — dash (drains the lantern)</li>
+          <li><kbd>Space</kbd> — chalk a mark on this tile</li>
+          <li>Click a corridor — walk there; hover shows the route</li>
+          <li><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</li>
+        </ul>
+        <p class="panel-note" id="warden-note">A brass warden's touch costs 15 seconds of tide and sends you back to your last chalk mark.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span id="status-line">Light the lantern to begin.</span>
+    <span id="best-line"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
