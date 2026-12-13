@@ -6,7 +6,7 @@
 
 import { TILE, hashTile } from "./maze-gen.js";
 
-export const TILE_PX = 46;
+export const TILE_PX = 54;
 
 export function cameraFor(state, canvas) {
   const viewTilesX = canvas.width / TILE_PX;
@@ -176,17 +176,17 @@ function drawRoutePreview(ctx, state, toPx, toPy) {
     ? state.keeper.route.slice(state.keeper.routeIndex)
     : null);
   if (!route || route.length < 2) return;
-  ctx.fillStyle = "rgba(255, 253, 244, 0.85)";
+  ctx.fillStyle = "rgba(255, 90, 60, 0.92)";
   route.forEach((tile, index) => {
     if (index % 2 === 1 && index !== route.length - 1) return;
     ctx.beginPath();
-    ctx.arc(toPx(tile.x + 0.5), toPy(tile.y + 0.5), index === route.length - 1 ? 5 : 3.2, 0, Math.PI * 2);
+    ctx.arc(toPx(tile.x + 0.5), toPy(tile.y + 0.5), index === route.length - 1 ? 7 : 4.6, 0, Math.PI * 2);
     ctx.fill();
   });
 }
 
 function drawChalkMarks(ctx, state, toPx, toPy) {
-  ctx.strokeStyle = "rgba(255, 253, 244, 0.92)";
+  ctx.strokeStyle = "rgba(23, 58, 46, 0.95)";
   ctx.lineWidth = 3;
   ctx.lineCap = "round";
   for (const mark of state.chalkMarks) {
@@ -338,7 +338,7 @@ function drawKeeper(ctx, state, px, py, nowMs) {
   const blink = keeper.invulnerableFor > 0 && Math.floor(nowMs / 110) % 2 === 0;
   ctx.save();
   ctx.translate(px, py);
-  ctx.scale(1.22, 1.22);
+  ctx.scale(1.45, 1.45);
   ctx.translate(-px, -py);
   if (blink) ctx.globalAlpha = 0.45;
 
@@ -412,7 +412,7 @@ function drawWarden(ctx, state, warden, px, py, nowMs) {
   const hunting = warden.hunting;
   ctx.save();
   ctx.translate(px, py);
-  ctx.scale(1.16, 1.16);
+  ctx.scale(1.38, 1.38);
   ctx.translate(-px, -py);
   ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
   ctx.beginPath(); ctx.ellipse(px, py + 15, 17, 6.5, 0, 0, Math.PI * 2); ctx.fill();

@@ -446,6 +446,24 @@ function stepEffects(dt) {
 // screenshots show the game exactly as a keeper would meet it.
 function stageShot(kind) {
   const seed = Number(params.get("seed") || 20261212);
+  if (kind === "ember") {
+    startDepth(2, seed + 2);
+    playForwardTo(0.58);
+    state.elapsed = 141.8;
+    state.steps = 203;
+    state.shardsHeld = 5;
+    state.chalkMarks = chalkAlongSolution(5);
+    state.keeper.route = null;
+    placeWardenNearKeeper(0, 4);
+    placeWardenNearKeeper(1, 9);
+    state.mode = "playing";
+    hud.hideOverlay();
+    hud.showBanner("Depth 2 \u00b7 The Ember Kilns \u00b7 two wardens hunting", 999);
+    hud.setStatus("Two of three tide-keys turned. The coral route is your click-path home.");
+    updateCompass();
+    updateLiveScore();
+    return;
+  }
   if (kind === "title") {
     startDepth(1, seed);
     revealAlongSolution(0.55);
@@ -459,6 +477,7 @@ function stageShot(kind) {
     state.steps = 264;
     state.shardsHeld = 6;
     state.chalkMarks = chalkAlongSolution(5);
+    state.keeper.route = null;
     placeWardenNearKeeper(0, 4);
     state.mode = "playing";
     hud.hideOverlay();
@@ -487,6 +506,7 @@ function stageShot(kind) {
   state.steps = 184;
   state.shardsHeld = 7;
   state.chalkMarks = chalkAlongSolution(4);
+  state.keeper.route = null;
   placeWardenNearKeeper(0, 5);
   state.mode = "playing";
   hud.hideOverlay();
